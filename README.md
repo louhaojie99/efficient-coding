@@ -1,67 +1,127 @@
-# efficient-learn-frontend  
+<h1 align="center">Efficient Coding</h1>
 
-📚 与前端相关的资料。
+<p align="center">AI 编程技能、工程规范与效率工具。</p>
 
-平时在网上学习时发现了许多优质资源，为了避免收藏夹吃灰，统一整理到这里。内容涵盖 **前端基础、AI 工具、工程化规范、实用工具** 等方向，持续更新中。
+<p align="center"><img src="https://gw.alipayobjects.com/zos/antfincdn/R8sN%24GNdh6/language.svg" width="18" alt=""> 中文 · <a href="README.en.md">English</a></p>
 
-## 大前端
+<p align="center">
+  <a href="#开源项目">开源项目</a> ·
+  <a href="#skills">Skills</a> ·
+  <a href="#mcp-server">MCP Server</a> ·
+  <a href="#工程规范">工程规范</a> ·
+  <a href="#ai">AI</a> ·
+  <a href="#开发工具">开发工具</a> ·
+  <a href="#学习资源">学习资源</a>
+</p>
 
-- [官方-TypeScript](https://www.typescriptlang.org/)
-- [深入探究 TypeScript](https://basarat.gitbook.io/typescript/type-system)
-- [TypeScript 使用指南手册](https://www.patrickzhong.com/TypeScript/PREFACE.html)
-- [NodeJS 官方文档](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs)
-- [七天学会 NodeJS](https://nqdeng.github.io/7-days-nodejs/#1)
+## 开源项目
 
-**工程规范**
+| 项目 | 简介 |
+| --- | --- |
+| [`pro-components`](https://github.com/louhaojie99/pro-components) | 基于 Ant Design 的增强型 React 通用组件库。 |
+| [`shadcn-react-admin`](https://github.com/louhaojie99/shadcn-react-admin) | 基于 React、TypeScript、Vite 和 shadcn/ui 的后台管理模板。 |
 
-| 类别 | 适用范围 | 推荐方案 | 简要说明 | 参考 |
-| --- | --- | --- | --- | --- |
-| Lint 代码检查 | 前端 / JS / TS | [Biome](https://biomejs.dev/linter/) | 把格式化和检查合二为一，速度快，默认配置就很好用 | <https://github.com/antvis/X6> |
-| git hooks | Git / 工程自动化 | [Husky](https://typicode.github.io/husky/) | 在提交、推送前自动执行脚本检查，有问题提前拦截 | |
-| 约定式提交 | Git | [约定式提交](https://www.conventionalcommits.org/zh-hans/v1.0.0/) | 统一提交信息格式，方便生成 changelog，提交历史更清晰 | |
-| commitlint | Git / 工程自动化 | [commitlint](https://commitlint.js.org/) | 检查提交信息是否符合约定式格式，配合 Husky 自动校验 | |
-| Commit 规范讲解 | Git | [如何规范你的 git commit？](https://zhuanlan.zhihu.com/p/182553920) | 讲清楚为什么要规范，以及具体怎么落地 | |
-| 国际化 | React / 前端 | [react-i18next](https://github.com/i18next/react-i18next) | React 生态最常用方案，支持多语言切换， Hooks 友好 | <https://github.com/i18next/react-i18next> |
-| 国际化 | React / 前端 | [react-intl](https://github.com/formatjs/formatjs/tree/main/packages/react-intl) | FormatJS 出品，API 清晰，原生支持复数、相对时间格式化 | <https://louhaojie99.github.io/pro-components/components/intl-provider> |
+## Skills
+
+安装本仓库的 Skill 使用 `npx skills add louhaojie99/efficient-coding --skill <name>`，加 `-g` 全局安装。
+
+| Skill | 什么时候用 | 使用示例 |
+| --- | --- | --- |
+| [`fe-ai-engineer`](skills/fe-ai-engineer/SKILL.md) | 前端开发、重构、响应式布局、接口联调与验收。 | `$fe-ai-engineer` 实现响应式首页。 |
+| [Spec Kit](https://github.com/github/spec-kit)（外部） | 需求驱动开发、方案规划与任务实施。 | 初始化后使用 `/speckit-specify` 描述需求。 |
+
+## MCP Server
+
+| 服务 | 用途 |
+| --- | --- |
+| [`mcp-server-moonvy`](https://github.com/louhaojie99/mcp-server-moonvy) | 读取 Moonvy 设计稿，为 AI 模型提供设计数据。 |
+
+## 工程规范
+
+| 领域 | 推荐方案 | 用途 |
+| --- | --- | --- |
+| Monorepo | [pnpm Workspace](https://pnpm.io/workspaces)、[Turborepo](https://turborepo.dev/) | 多应用与构建任务管理 |
+| 代码检查 | [Oxlint](https://oxc.rs/docs/guide/usage/linter)、[Biome](https://biomejs.dev/linter/) | Lint 与代码质量 |
+| 格式化 | [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) | 统一代码风格 |
+| Git 规范 | [Conventional Commits](https://www.conventionalcommits.org/zh-hans/v1.0.0/)、[commitlint](https://commitlint.js.org/)、[Husky](https://typicode.github.io/husky/) | 提交规范与自动校验 |
+| UI 与样式 | [Tailwind CSS](https://tailwindcss.com/)、[shadcn/ui](https://ui.shadcn.com/)、[Radix UI](https://www.radix-ui.com/) | 组件复用与响应式布局 |
+| 路由与状态 | [React Router](https://reactrouter.com/)、[Zustand](https://zustand.docs.pmnd.rs/) | 路由、数据加载与共享状态 |
+| 国际化 | [react-i18next](https://github.com/i18next/react-i18next)、[React Intl](https://github.com/formatjs/formatjs/tree/main/packages/react-intl) | 多语言与本地化 |
+| 浏览器验收 | [Playwright](https://playwright.dev/) | 交互、截图与多视口测试 |
 
 ## AI
 
-- [AI工具集导航](https://ai-bot.cn/) - 汇总了各类 AI 工具的导航网站
+| 工具或平台 | 用途 |
+| --- | --- |
+| [Codex](https://openai.com/codex/)、[Claude Code](https://code.claude.com/) | AI 编程 Agent |
+| [Skills CLI](https://github.com/vercel-labs/skills) | 安装与管理 Skills |
+| [OpenAI](https://www.openai.com/) | GPT 模型与 AI 应用开发 |
+| [豆包](https://www.doubao.com/chat/)、[火山引擎](https://www.volcengine.com/) | AI 助手与模型服务 |
+| [通义千问](https://tongyi.aliyun.com/)、[阿里云百炼](https://help.aliyun.com/zh/model-studio/getting-started/what-is-model-studio) | AI 助手与模型服务 |
+| [AI 工具集](https://ai-bot.cn/) | AI 工具导航 |
 
-| 厂商 | 产品 | 简要说明 |
-| --- | --- | --- |
-| OpenAI | [GPT 系列](https://www.openai.com/) | **通用大模型**：支持文本生成、图像理解、Function Call，生态最成熟，是开发 AI Agent 的首选 |
-| 字节跳动 | [豆包](https://www.doubao.com/chat/)<br>[火山引擎大模型服务](https://www.volcengine.com/) | • **豆包**：C 端 AI 聊天助手<br>• **火山引擎**：给企业开发者提供（文本、图片）大模型 API、推理微调、搜索插件，一站式搭建 AI Agent |
-| 阿里巴巴 | [通义千问](https://tongyi.aliyun.com/)<br>[阿里云百炼](https://help.aliyun.com/zh/model-studio/getting-started/what-is-model-studio) | • **通义千问**：C 端 AI 聊天助手<br>• **阿里云百炼**：给企业开发者提供（文本、图片）大模型 API，支持微调、Prompt 编排、插件，一站式搭建 AI Agent |
+## 开发工具
 
+**图形与录屏**
 
-## 使用工具
+| 工具 | 用途 |
+| --- | --- |
+| [Excalidraw](https://excalidraw.com/) | 架构图与流程图 |
+| [Kap](https://getkap.co/) | macOS 录屏 |
+| [ScreenToGif](https://www.screentogif.com/) | Windows 录屏与 GIF |
 
-- [Mac 录屏工具 - Kap](https://getkap.co/) - 免费快捷
-- [Windows 录屏转 GIF](https://www.screentogif.com/) - GIF 录制编辑
-- [IDM 下载神器](https://www.internetdownloadmanager.com/) + [IDM 激活脚本](https://github.com/lstprjct/IDM-Activation-Script) - Windows 高速下载
-- [CloudConvert 文件转换器](https://cloudconvert.com/) - 在线格式转换
-- [Mac 软件工具库](https://macwk.cn/) - Mac 软件分享
-- [Chrome 极简插件](https://chrome.zzzmh.cn/) - 浏览器插件下载
-- [油猴脚本](https://greasyfork.org/zh-CN/) - 用户脚本分享
-- [Excalidraw](https://excalidraw.com/) - 手绘风格图表绘制 `推荐`
+**文件与软件**
 
-### VPNs
-推荐几个不错的科学上网选择：
-- [魔戒](https://47.242.128.61:8000/register?aff=wZg7Jstv)`推荐`
-- [豆豆豆奶](https://dounai.pro/auth/register?code=Mmpc7iMFDuzOxNPcrr7zJHWqUOlsoAXp)`推荐`
-- [米乐互联](https://mi.le.mileyun-cloud.com/index.php#/register?code=5JRgBKNl)
-- [一元机场](https://vgvg.vg#/register?code=lOaK8ewf)`推荐` 
+| 工具 | 用途 |
+| --- | --- |
+| [Internet Download Manager](https://www.internetdownloadmanager.com/) · [IDM 激活脚本](https://github.com/lstprjct/IDM-Activation-Script) | Windows 下载管理 |
+| [Mac 软件工具库](https://macwk.cn/) | macOS 软件资源 |
+| [CloudConvert](https://cloudconvert.com/) | 文件格式转换 |
 
+**浏览器工具**
 
-## 面试准备
+| 工具 | 用途 |
+| --- | --- |
+| [Chrome 极简插件](https://chrome.zzzmh.cn/) | 浏览器插件 |
+| [Greasy Fork](https://greasyfork.org/zh-CN/) | 用户脚本 |
 
-- [前端面试派](https://www.mianshipai.com/) - 在线刷题
-- [面试鸭](https://www.mianshiya.com/) - 刷题准备
+**VPNs**
 
+| VPN | 备注 |
+| --- | --- |
+| [魔戒](https://47.242.128.61:8000/register?aff=wZg7Jstv) | 推荐 |
+| [豆豆豆奶](https://dounai.pro/auth/register?code=Mmpc7iMFDuzOxNPcrr7zJHWqUOlsoAXp) | 推荐 |
+| [米乐互联](https://mi.le.mileyun-cloud.com/index.php#/register?code=5JRgBKNl) | — |
+| [一元机场](https://vgvg.vg#/register?code=lOaK8ewf) | 推荐 |
 
-## 其他资源
+## 学习资源
 
-- [如何成为一名自洽的程序员](https://www.dev-life.site/)
-- [JAVA 全栈知识体系](https://pdai.tech/)
+**编程与工程**
 
+| 资源 | 说明 |
+| --- | --- |
+| [TypeScript 官方文档](https://www.typescriptlang.org/) | 语言与类型系统 |
+| [深入探究 TypeScript](https://basarat.gitbook.io/typescript/type-system) | 类型系统进阶 |
+| [TypeScript 使用指南手册](https://www.patrickzhong.com/TypeScript/PREFACE.html) | 实践指南 |
+| [Node.js 官方文档](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs) | 服务端开发入门 |
+| [七天学会 NodeJS](https://nqdeng.github.io/7-days-nodejs/#1) | Node.js 基础 |
+| [如何规范你的 git commit？](https://zhuanlan.zhihu.com/p/182553920) | 提交规范实践 |
+| [Java 全栈知识体系](https://pdai.tech/) | 后端与架构 |
+| [如何成为一名自洽的程序员](https://www.dev-life.site/) | 程序员成长 |
+
+**工程案例**
+
+| 资源 | 说明 |
+| --- | --- |
+| [AntV X6](https://github.com/antvis/X6) | 图编辑引擎 |
+
+**面试准备**
+
+| 资源 | 说明 |
+| --- | --- |
+| [前端面试派](https://www.mianshipai.com/) | 前端刷题 |
+| [面试鸭](https://www.mianshiya.com/) | 技术面试 |
+
+## License
+
+原创内容采用 [MIT License](LICENSE)，第三方内容遵循各自的许可证。

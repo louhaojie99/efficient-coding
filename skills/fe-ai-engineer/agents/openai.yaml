@@ -1,0 +1,4 @@
+interface:
+  display_name: "FE AI Engineer"
+  short_description: "Implement and verify frontend engineering changes"
+  default_prompt: "Use $fe-ai-engineer to implement and verify this frontend change."
