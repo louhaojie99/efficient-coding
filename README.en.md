@@ -7,7 +7,7 @@
 <p align="center">
   <a href="#open-source-projects">Open Source Projects</a> ·
   <a href="#skills">Skills</a> ·
-  <a href="#mcp-server">MCP Server</a> ·
+  <a href="#mcp-servers">MCP</a> ·
   <a href="#engineering-practices">Engineering</a> ·
   <a href="#ai">AI</a> ·
   <a href="#developer-tools">Developer Tools</a> ·
@@ -28,9 +28,10 @@ Install a skill from this repository with `npx skills add louhaojie99/efficient-
 | Skill | When to use | Example |
 | --- | --- | --- |
 | [`fe-ai-engineer`](skills/fe-ai-engineer/SKILL.md) | Frontend development, refactoring, responsive layouts, API integration, and verification. | `$fe-ai-engineer` build a responsive home page. |
+| [`harness`](skills/harness/SKILL.md) | Extract engineering knowledge from a codebase and document it for agent collaboration. | `$harness` document this project's architecture and engineering conventions. |
 | [Spec Kit](https://github.com/github/spec-kit) (external) | Spec-driven development, planning, and implementation. | After setup, use `/speckit-specify` to describe a feature. |
 
-## MCP Server
+## MCP Servers
 
 | Server | Purpose |
 | --- | --- |

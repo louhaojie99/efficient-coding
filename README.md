@@ -7,7 +7,7 @@
 <p align="center">
   <a href="#开源项目">开源项目</a> ·
   <a href="#skills">Skills</a> ·
-  <a href="#mcp-server">MCP Server</a> ·
+  <a href="#mcp-servers">MCP</a> ·
   <a href="#工程规范">工程规范</a> ·
   <a href="#ai">AI</a> ·
   <a href="#开发工具">开发工具</a> ·
@@ -28,9 +28,12 @@
 | Skill | 什么时候用 | 使用示例 |
 | --- | --- | --- |
 | [`fe-ai-engineer`](skills/fe-ai-engineer/SKILL.md) | 前端开发、重构、响应式布局、接口联调与验收。 | `$fe-ai-engineer` 实现响应式首页。 |
+| [`harness`](skills/harness/SKILL.md) | 提取代码库的工程知识、生成结构化上下文文档，让项目更适合 Agent 协作。 | `$harness` 提取当前项目的架构和工程约定，生成上下文文档。 |
+| [`ui-ux-pro-max`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)（外部） | UI/UX 设计与走查，涵盖设计系统、配色、排版、交互和无障碍。 | `$ui-ux-pro-max` 为 SaaS 仪表盘制定设计系统。 |
+| [`brainstorming`](https://github.com/obra/superpowers/tree/main/skills/brainstorming)（外部） | 新功能或需求尚不明确时，先梳理需求并确定设计方案。 | `$brainstorming` 设计用户权限管理功能。 |
 | [Spec Kit](https://github.com/github/spec-kit)（外部） | 需求驱动开发、方案规划与任务实施。 | 初始化后使用 `/speckit-specify` 描述需求。 |
 
-## MCP Server
+## MCP Servers
 
 | 服务 | 用途 |
 | --- | --- |
