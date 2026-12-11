@@ -73,6 +73,12 @@
 | [Kap](https://getkap.co/) | macOS 录屏 |
 | [ScreenToGif](https://www.screentogif.com/) | Windows 录屏与 GIF |
 
+**壁纸**
+
+| 网站 | 用途 |
+| --- | --- |
+| [Minimalistic Wallpaper Collection](https://minimalistic-wallpaper.demolab.com/) | 浏览和下载极简风格壁纸 |
+
 **文件与软件**
 
 | 工具 | 用途 |

@@ -71,6 +71,12 @@ Install a skill from this repository with `npx skills add louhaojie99/efficient-
 | [Kap](https://getkap.co/) | macOS screen recording |
 | [ScreenToGif](https://www.screentogif.com/) | Windows recording and GIF editing |
 
+**Wallpapers**
+
+| Website | Purpose |
+| --- | --- |
+| [Minimalistic Wallpaper Collection](https://minimalistic-wallpaper.demolab.com/) | Browse and download minimalist wallpapers |
+
 **Files and Software**
 
 | Tool | Purpose |
