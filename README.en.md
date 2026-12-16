@@ -29,6 +29,7 @@ Install a skill from this repository with `npx skills add louhaojie99/efficient-
 | --- | --- | --- |
 | [`fe-ai-engineer`](skills/fe-ai-engineer/SKILL.md) | Frontend development, refactoring, responsive layouts, API integration, and verification. | `$fe-ai-engineer` build a responsive home page. |
 | [`harness`](skills/harness/SKILL.md) | Extract engineering knowledge from a codebase and document it for agent collaboration. | `$harness` document this project's architecture and engineering conventions. |
+| [`oil-ui`](https://github.com/oil-oil/oil-ui) (external, open source) | UI/UX design and review for admin interfaces, dashboards, and other frontends, with side-by-side design comparisons, `DESIGN.md` conflict checks, and browser screenshot reviews. | `$oil-ui` refine the filters, table, and bulk action layout on the user management page using the existing component library. |
 | [Spec Kit](https://github.com/github/spec-kit) (external) | Spec-driven development, planning, and implementation. | After setup, use `/speckit-specify` to describe a feature. |
 
 ## MCP Servers
