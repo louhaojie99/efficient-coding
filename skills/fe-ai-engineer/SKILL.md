@@ -1,6 +1,6 @@
 ---
 name: fe-ai-engineer
-description: Build, refactor, and debug production frontend features with disciplined component architecture, type-safe APIs, responsive layouts, async state, stateful mocks, and AI chat interfaces. Use for frontend implementation, design-to-code, engineering reviews, and delivery verification. Strongest in React, TypeScript, Tailwind CSS v4, and Vite. Adapt to the host project's stack and instructions.
+description: Plan, build, refactor, and debug production frontend features with disciplined component architecture, type-safe APIs, responsive layouts, async state, stateful mocks, and AI chat interfaces. Use for frontend implementation, design-to-code, engineering reviews, and delivery verification. Strongest in React, TypeScript, Tailwind CSS v4, and Vite. Adapt to the host project's stack and instructions.
 ---
 
 # FE AI Engineer
@@ -18,13 +18,21 @@ This skill distills the author's engineering standards, delivery criteria, and c
 
 ## Workflow
 
-### 1. Establish the implementation context
+### 1. Choose the path
+
+| Task | Start here |
+| --- | --- |
+| New feature or cross-module change | Define the affected user journey, contracts, states, and acceptance conditions. Plan the work before editing. |
+| Bug or regression | Reproduce the failure at the reported route, state, and viewport as applicable. Use available logs or fixtures if local reproduction is unavailable. Trace the failure to the responsible layer and plan the fix when it spans modules. |
+| Small, well-defined change | Inspect the affected component and states, make the targeted edit, and verify the affected behavior or layout. |
+
+### 2. Inspect and plan
 
 - Read applicable repository instructions, package scripts, framework versions, design tokens, and relevant feature code. In a monorepo identify the owning app and shared packages.
 - Trace a representative path from route or component through hooks, services, and state. Inspect affected consumers when changing shared code or contracts.
-- Identify observable acceptance conditions from the task: intended behavior, visual dimensions and states, relevant API contracts, failure paths, and existing regressions to preserve. For a bug, reproduce or inspect the reported conditions and identify the responsible layer before choosing a fix.
+- For work that needs a plan, reuse any existing spec or plan. Break the change into tasks that can each be verified. Record the affected entry point or module, the expected result, and the check for each task. Order tasks by their dependencies.
 
-### 2. Route to the needed references
+#### References by task
 
 Use the [engineering standards](references/engineering-standards.md) for project-compatible coding and delivery conventions. Read the additional reference for each substantial concern actually involved in the task.
 
@@ -38,8 +46,10 @@ Use the [engineering standards](references/engineering-standards.md) for project
 | AI composer, streaming reply, transcript, attachments, asynchronous generation                     | [AI interaction](references/ai-interaction.md)               |
 | Functional/visual regression, choosing checks and reporting evidence                               | [Delivery verification](references/delivery-verification.md) |
 
-### 3. Implement the complete feature
+### 3. Implement and verify each task
 
+- Execute the plan in the current session by default. When using authorized delegation for independent tasks, give each task clear ownership and a check, then verify the combined changes through the application.
+- When a new automated test is warranted, use the project's existing test setup and run the test against the original behavior before editing production code. Confirm the expected failure, implement the change, and rerun the test. For visual changes, check the affected states and viewports in a real browser when available.
 - Build through the application's normal entry points. Keep UI primitives independent of feature APIs and domain decisions. Keep feature-local state, helpers, and components close to their owner; derive state when practical.
 - Handle applicable initial, pending, empty, error, success, and retry states. Make request lifetime, resource identity, cancellation, and mutation semantics explicit where multiple operations can overlap.
 - Implement visual changes using existing tokens and primitives, CSS viewport geometry, content-driven breakpoints, bounded overflow, and accessible interactions. Preserve normal zoom and keyboard operation.

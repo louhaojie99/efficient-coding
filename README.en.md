@@ -25,12 +25,142 @@
 
 Install a skill from this repository with `npx skills add louhaojie99/efficient-coding --skill <name>`. Add `-g` for global installation.
 
-| Skill | When to use | Example |
+**Planning, implementation, and debugging**
+
+| Skill | When to use | Notes |
 | --- | --- | --- |
-| [`fe-ai-engineer`](skills/fe-ai-engineer/SKILL.md) | Frontend development, refactoring, responsive layouts, API integration, and verification. | `$fe-ai-engineer` build a responsive home page. |
-| [`harness`](skills/harness/SKILL.md) | Extract engineering knowledge from a codebase and document it for agent collaboration. | `$harness` document this project's architecture and engineering conventions. |
-| [`oil-ui`](https://github.com/oil-oil/oil-ui) (external, open source) | UI/UX design and review for admin interfaces, dashboards, and other frontends, with side-by-side design comparisons, `DESIGN.md` conflict checks, and browser screenshot reviews. | `$oil-ui` refine the filters, table, and bulk action layout on the user management page using the existing component library. |
-| [Spec Kit](https://github.com/github/spec-kit) (external) | Spec-driven development, planning, and implementation. | After setup, use `/speckit-specify` to describe a feature. |
+| [`brainstorming`][brainstorming] (external) | Clarify requirements, rules, and acceptance criteria. | [Included with Superpowers][superpowers-install] |
+| [`prototype`][prototype] (external) | Use a temporary prototype to evaluate a UI, business rule, or state model before implementing it. | [Install individually][mattpocock-skills] |
+| [`writing-plans`][writing-plans] (external) | Break an agreed design into tasks with file paths, verification commands, and expected results. | [Included with Superpowers][superpowers-install] |
+| [`executing-plans`][executing-plans] (external) | Carry out a plan and check the result in the current session. | [Included with Superpowers][superpowers-install] |
+| [`subagent-driven-development`][subagent-driven-development] (external) | Delegate and review individual tasks when subagents are supported and authorized. | [Included with Superpowers][superpowers-install] |
+| [`fe-ai-engineer`][fe-ai-engineer] | Reference for components, responsive layouts, APIs, async state, and verification. | This repository |
+| [`systematic-debugging`][systematic-debugging] (external) | Reproduce a failure, follow the evidence, and identify the cause. | [Included with Superpowers][superpowers-install] |
+| [`test-driven-development`][test-driven-development] (external) | Write a failing test for automatable behavior, then implement and refactor. | [Included with Superpowers][superpowers-install] |
+| [Spec Kit][spec-kit] (external) | Start a spec-driven workflow by describing the feature with `/speckit-specify`. | [Setup][spec-kit] |
+
+**UI design and verification**
+
+| Skill | When to use | Notes |
+| --- | --- | --- |
+| [`oil-ui`][oil-ui] (external) | Explore and compare design directions for admin interfaces, dashboards, and other UI. | [Setup][oil-ui] |
+| [`ui-ux-pro-max`][ui-ux-pro-max] (external) | Look up color, typography, interaction, and accessibility guidance when developing a design system. | [Setup][ui-ux-pro-max] |
+| [`impeccable`][impeccable] (external) | Use `critique` to review the experience and `audit` to check responsive layouts and accessibility. | [Install][impeccable-install], then run `$impeccable init` in Codex |
+| [`agent-browser`][agent-browser] (external) | Exercise interactions, inspect outcomes, and capture screenshots in a real browser. | [Requires the CLI and browser][agent-browser-install] |
+
+**Agent collaboration and documentation**
+
+| Skill | When to use | Notes |
+| --- | --- | --- |
+| [`harness`][harness] | Document project architecture, engineering conventions, and verification rules for agents. | This repository |
+| [`handoff`][handoff] (external) | Summarize the current session in a handoff document so another agent can continue. | [Install individually][mattpocock-skills] |
+| [`beautify-github-readme`][beautify-github-readme] (external) | Reorganize a GitHub README or generate standalone SVG headers, flowcharts, and badges. | [Setup][beautify-github-readme] |
+
+**Practices from the community**
+
+| Problem | Practice to reuse |
+| --- | --- |
+| A business rule is still unsettled | Build a disposable prototype with test data to answer one question, then record the decision in the spec. [Matt Pocock · `prototype`][prototype] |
+| The plan leaves the next implementer guessing how to verify it | Give each task the files to change, the verification command, and the expected result. [Superpowers · `writing-plans`][writing-plans] |
+| The agent says “verified” without showing what it checked | Record steps, expected behavior, and actual behavior for each scenario. Include reproduction steps and screenshots for failures, then rerun the same scenario after the fix. [gstack · QA][gstack-qa] |
+
+<details>
+<summary><strong>Usage guide</strong></summary>
+
+> Scenario 1: Bulk approval in an admin dashboard
+
+```text
+Goal: Add bulk approval to an existing admin dashboard. Check API rules for permissions and eligible records.
+
+Implementation:
+  Use $brainstorming to settle cross-page selection and partial failure behavior.
+  Once agreed, break down the work with $writing-plans and carry it out with $executing-plans.
+  Refer to $fe-ai-engineer and reuse the existing table, permission checks, and API.
+
+Verification:
+  Use $agent-browser to check missing permissions, duplicate-submit prevention, and partial failure.
+  Show the reason for each failure. Retry only failed records that are still eligible.
+```
+
+> Scenario 2: A product homepage for a company website
+
+```text
+Goal: Help visitors understand what the product solves and find the demo request on the first screen.
+
+Implementation:
+  Use $oil-ui to compare two homepage directions using the existing brand assets.
+  After approval, refer to $fe-ai-engineer and reuse the site's navigation and demo request form.
+
+Verification:
+  Use $agent-browser to check the primary action at desktop and mobile widths.
+  With local test data, exercise form validation, successful submission, and retry after a server error.
+```
+
+> Scenario 3: Shareable search results for a travel site
+
+```text
+Goal: Let travelers share search results with the destination, travel dates, and party size intact.
+
+Implementation:
+  Refer to $fe-ai-engineer and reuse the existing routing and query logic to store filters in the URL.
+  Reset to page one when filters change. Follow the site's existing rules for invalid dates.
+
+Verification:
+  Use $agent-browser to test opening a shared link, refreshing, and going back from a detail page.
+  Check that the controls, page number, and results match the current URL.
+```
+
+> Scenario 4: Fix stale search results on a food discovery site
+
+```text
+Issue: When a user switches from Sichuan to Cantonese, a slow Sichuan response sometimes replaces the newer results.
+
+Implementation:
+  Use $systematic-debugging to control response order with existing mocks and identify the cause.
+  Use $test-driven-development to write a failing regression test before fixing the bug.
+
+Verification:
+  After the older response arrives, the results and total still match the selected cuisine.
+  Loading stays accurate while the current request is pending, and a failed request can be retried.
+```
+
+> Scenario 5: Improve file uploads in a web app
+
+```text
+Issue: When one file in a batch fails, users cannot tell which uploads succeeded or which to retry.
+
+Implementation:
+  Use $impeccable critique to review per-file status, error messages, and keyboard access.
+  After approval, reuse the existing upload API and show progress and results for each file.
+
+Verification:
+  Use $agent-browser to simulate three successful uploads and one failure.
+  Check that successful uploads remain, the failed file can be retried alone, and retry is keyboard-accessible.
+```
+
+</details>
+
+[agent-browser]: https://skills.sh/vercel-labs/agent-browser/agent-browser
+[agent-browser-install]: https://github.com/vercel-labs/agent-browser#installation
+[beautify-github-readme]: https://github.com/oil-oil/beautify-github-readme
+[brainstorming]: https://github.com/obra/superpowers/tree/main/skills/brainstorming
+[executing-plans]: https://github.com/obra/superpowers/tree/main/skills/executing-plans
+[fe-ai-engineer]: skills/fe-ai-engineer/SKILL.md
+[gstack-qa]: https://github.com/garrytan/gstack/blob/main/qa/SKILL.md
+[handoff]: https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md
+[harness]: skills/harness/SKILL.md
+[impeccable]: https://github.com/pbakaus/impeccable
+[impeccable-install]: https://github.com/pbakaus/impeccable#installation
+[mattpocock-skills]: https://github.com/mattpocock/skills
+[oil-ui]: https://github.com/oil-oil/oil-ui
+[prototype]: https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md
+[spec-kit]: https://github.com/github/spec-kit
+[subagent-driven-development]: https://github.com/obra/superpowers/tree/main/skills/subagent-driven-development
+[superpowers-install]: https://github.com/obra/superpowers#installation
+[systematic-debugging]: https://github.com/obra/superpowers/tree/main/skills/systematic-debugging
+[test-driven-development]: https://github.com/obra/superpowers/tree/main/skills/test-driven-development
+[ui-ux-pro-max]: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+[writing-plans]: https://github.com/obra/superpowers/tree/main/skills/writing-plans
 
 ## MCP Servers
 

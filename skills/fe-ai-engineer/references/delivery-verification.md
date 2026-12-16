@@ -19,6 +19,8 @@ A representative pnpm monorepo might expose `pnpm lint`, `pnpm format:check`, `p
 
 ## Browser workflow
 
+Use the project's browser tooling first. An available tool such as [agent-browser](https://skills.sh/vercel-labs/agent-browser/agent-browser) can run an interactive walkthrough. Put repeatable regression checks in the project's existing test suite when the change warrants them.
+
 1. Determine the actual route and environment, real or mock. Start or reuse the project's development server with its supported command. Verify it serves the intended app before testing. Test with synthetic data or a suitable authorized environment.
 2. Exercise the user journey through normal UI controls. Inspect the console for relevant exceptions and the network for failed or duplicate requests connected to the feature. An expected rejection in a deliberately tested failure path does not itself establish a defect.
 3. Force the relevant edge states using the project's mocks, fixtures, existing integration tools, or network controls. Test interactions against the feature's state, not solely isolated DOM snapshots.

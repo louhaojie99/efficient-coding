@@ -25,14 +25,133 @@
 
 安装本仓库的 Skill 使用 `npx skills add louhaojie99/efficient-coding --skill <name>`，加 `-g` 全局安装。
 
-| Skill | 什么时候用 | 使用示例 |
+**规划、实现与排障**
+
+| Skill | 什么时候用 | 备注 |
 | --- | --- | --- |
-| [`fe-ai-engineer`](skills/fe-ai-engineer/SKILL.md) | 前端开发、重构、响应式布局、接口联调与验收。 | `$fe-ai-engineer` 实现响应式首页。 |
-| [`harness`](skills/harness/SKILL.md) | 提取代码库的工程知识、生成结构化上下文文档，让项目更适合 Agent 协作。 | `$harness` 提取当前项目的架构和工程约定，生成上下文文档。 |
-| [`oil-ui`](https://github.com/oil-oil/oil-ui)（外部，开源） | 适合管理后台、仪表盘等界面的 UI/UX 设计与评审，支持多方向同屏对比、`DESIGN.md` 冲突检查和浏览器截图走查。 | `$oil-ui` 沿用现有组件库，优化用户管理页的筛选区、表格和批量操作布局。 |
-| [`ui-ux-pro-max`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)（外部） | UI/UX 设计与走查，涵盖设计系统、配色、排版、交互和无障碍。 | `$ui-ux-pro-max` 为 SaaS 仪表盘制定设计系统。 |
-| [`brainstorming`](https://github.com/obra/superpowers/tree/main/skills/brainstorming)（外部） | 新功能或需求尚不明确时，先梳理需求并确定设计方案。 | `$brainstorming` 设计用户权限管理功能。 |
-| [Spec Kit](https://github.com/github/spec-kit)（外部） | 需求驱动开发、方案规划与任务实施。 | 初始化后使用 `/speckit-specify` 描述需求。 |
+| [`brainstorming`][brainstorming]（外部） | 梳理尚未明确的需求、规则和验收标准。 | [随 Superpowers 安装][superpowers-install] |
+| [`prototype`][prototype]（外部） | 用临时原型验证界面、业务规则或状态模型，再决定是否实现。 | [选装说明][mattpocock-skills] |
+| [`writing-plans`][writing-plans]（外部） | 把方案拆成任务，写明改哪些文件、怎么验证和什么结果算通过。 | [随 Superpowers 安装][superpowers-install] |
+| [`executing-plans`][executing-plans]（外部） | 在当前会话按计划执行并检查结果。 | [随 Superpowers 安装][superpowers-install] |
+| [`subagent-driven-development`][subagent-driven-development]（外部） | 支持且允许子 Agent 时，按任务委派并逐项评审。 | [随 Superpowers 安装][superpowers-install] |
+| [`fe-ai-engineer`][fe-ai-engineer] | 实现时参考组件、响应式布局、接口、异步状态和验收经验。 | 本仓库 |
+| [`systematic-debugging`][systematic-debugging]（外部） | 复现异常、追踪证据并定位根因。 | [随 Superpowers 安装][superpowers-install] |
+| [`test-driven-development`][test-driven-development]（外部） | 为可自动化的行为先写失败用例，再实现和重构。 | [随 Superpowers 安装][superpowers-install] |
+| [Spec Kit][spec-kit]（外部） | 采用规格驱动流程时，用 `/speckit-specify` 开始写需求。 | [安装说明][spec-kit] |
+
+**界面设计与验收**
+
+| Skill | 什么时候用 | 备注 |
+| --- | --- | --- |
+| [`oil-ui`][oil-ui]（外部） | 探索和对比管理后台、仪表盘等界面的设计方向。 | [安装说明][oil-ui-install] |
+| [`ui-ux-pro-max`][ui-ux-pro-max]（外部） | 查阅配色、排版、交互和无障碍建议，制定设计系统。 | [安装说明][ui-ux-pro-max] |
+| [`impeccable`][impeccable]（外部） | 用 `critique` 评审体验，用 `audit` 检查响应式布局和无障碍。 | [安装][impeccable-install]后在 Codex 运行 `$impeccable init` |
+| [`agent-browser`][agent-browser]（外部） | 用真实浏览器走查交互、检查结果和截图。 | [另需安装 CLI 和浏览器][agent-browser-install] |
+
+**工程协作与文档**
+
+| Skill | 什么时候用 | 备注 |
+| --- | --- | --- |
+| [`harness`][harness] | 为 Agent 整理项目架构、工程约定和验证规则。 | 本仓库 |
+| [`handoff`][handoff]（外部） | 把当前会话整理成一份交接文档，供另一个 Agent 接着做。 | [选装说明][mattpocock-skills] |
+| [`beautify-github-readme`][beautify-github-readme]（外部） | 重排 GitHub README，或单独生成 SVG 首图、流程图及徽章。 | [安装说明][beautify-github-readme] |
+
+**从社区借用的做法**
+
+| 遇到什么问题 | 可以直接用的做法 |
+| --- | --- |
+| 业务规则还拿不准 | 用假数据做一个只回答当前问题的临时原型，确认后把结论写进规格。[Matt Pocock · `prototype`][prototype] |
+| 计划写了，但接手的人不知道怎么验 | 每个任务写清改动文件、验证命令和预期结果。接手的人可以直接照着做并判断是否通过。[Superpowers · `writing-plans`][writing-plans] |
+| Agent 说「验收通过」，复查时不知道它测了什么 | 按场景记录操作步骤、预期和实际结果，失败时附复现步骤和截图。修复后重跑同一场景。[gstack · QA][gstack-qa] |
+
+<details>
+<summary><strong>使用指北</strong></summary>
+
+> 场景一：管理后台批量审核
+
+```text
+目标　在现有管理后台新增批量审核。核对操作权限和记录状态的接口约束。
+
+实施　用 $brainstorming 确认跨页勾选和部分失败规则。
+　　　方案确认后用 $writing-plans 拆分任务，再用 $executing-plans 执行。
+　　　参考 $fe-ai-engineer，复用现有表格、权限判断和 API。
+
+验收　用 $agent-browser 验证无权限、重复提交和部分失败。
+　　　部分失败时逐条显示原因，重试只提交仍可审核的失败项。
+```
+
+> 场景二：企业官网的产品首页
+
+```text
+目标　让访客在首屏看懂产品能解决什么问题，并找到「预约演示」。
+
+实施　用 $oil-ui 基于现有品牌素材对比两个首屏方案。
+　　　方向确认后参考 $fe-ai-engineer 实现，复用站点导航和预约表单。
+
+验收　用 $agent-browser 在桌面和手机尺寸检查主入口。
+　　　用本地测试数据走查表单校验、提交成功和服务异常后的重试。
+```
+
+> 场景三：旅行网站的搜索结果分享
+
+```text
+目标　让用户把带目的地、日期和人数的搜索结果分享给同行者。
+
+实施　参考 $fe-ai-engineer，复用现有路由和查询逻辑，将筛选条件写入 URL。
+　　　搜索条件变化时回到第一页。无效日期用站点现有规则提示或回退。
+
+验收　用 $agent-browser 检查新标签打开、刷新和从详情页后退。
+　　　确认筛选控件、页码和结果都与当前 URL 一致。
+```
+
+> 场景四：修复美食网站的搜索乱序
+
+```text
+现象　快速从「川菜」切到「粤菜」时，较慢的川菜请求有时会覆盖粤菜结果。
+
+实施　用 $systematic-debugging 在现有 mock 中固定响应顺序并定位问题。
+　　　用 $test-driven-development 先写一个会失败的回归用例，再修复。
+
+验收　旧请求返回后，列表和总数仍对应当前菜系。
+　　　新请求完成前加载状态保持正确，失败时也能结束加载并重试。
+```
+
+> 场景五：优化 Web 应用的文件上传
+
+```text
+现象　用户批量上传附件时，一项失败后不清楚哪些已成功、哪些需要重试。
+
+实施　用 $impeccable critique 评审列表状态、错误提示和键盘操作。
+　　　确认方案后沿用现有上传接口，为文件分别显示进度和结果。
+
+验收　用 $agent-browser 模拟三项成功、一项失败。
+　　　确认失败项可以单独重试，成功项保留，键盘可以到达重试操作。
+```
+
+</details>
+
+[agent-browser]: https://skills.sh/vercel-labs/agent-browser/agent-browser
+[agent-browser-install]: https://github.com/vercel-labs/agent-browser#installation
+[beautify-github-readme]: https://github.com/oil-oil/beautify-github-readme/blob/main/README.zh-CN.md
+[brainstorming]: https://github.com/obra/superpowers/tree/main/skills/brainstorming
+[executing-plans]: https://github.com/obra/superpowers/tree/main/skills/executing-plans
+[fe-ai-engineer]: skills/fe-ai-engineer/SKILL.md
+[gstack-qa]: https://github.com/garrytan/gstack/blob/main/qa/SKILL.md
+[handoff]: https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md
+[harness]: skills/harness/SKILL.md
+[impeccable]: https://github.com/pbakaus/impeccable
+[impeccable-install]: https://github.com/pbakaus/impeccable#installation
+[mattpocock-skills]: https://github.com/mattpocock/skills
+[oil-ui]: https://github.com/oil-oil/oil-ui
+[oil-ui-install]: https://github.com/oil-oil/oil-ui/blob/main/README.zh-CN.md
+[prototype]: https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md
+[spec-kit]: https://github.com/github/spec-kit
+[subagent-driven-development]: https://github.com/obra/superpowers/tree/main/skills/subagent-driven-development
+[superpowers-install]: https://github.com/obra/superpowers#installation
+[systematic-debugging]: https://github.com/obra/superpowers/tree/main/skills/systematic-debugging
+[test-driven-development]: https://github.com/obra/superpowers/tree/main/skills/test-driven-development
+[ui-ux-pro-max]: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+[writing-plans]: https://github.com/obra/superpowers/tree/main/skills/writing-plans
 
 ## MCP Servers
 
