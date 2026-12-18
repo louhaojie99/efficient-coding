@@ -25,12 +25,66 @@
 
 Install a skill from this repository with `npx skills add louhaojie99/efficient-coding --skill <name>`. Add `-g` for global installation.
 
+**Prototyping**
+
+| Skill | When to use | Codex invocation |
+| --- | --- | --- |
+| [`prototype`][prototype] (external) | Your manager has an idea for a new product, such as a sports venue booking platform. Draft a one-page PRD and prototype the core flows for customers and venue staff. | `$prototype` |
+| [`poteto-mode`][pstack-poteto-mode] (external) | You have requirements and two ways to design the interaction. Use the [Prototype playbook][pstack-prototype] to try choosing a venue first and choosing a time first before settling on a flow. | `$poteto-mode` |
+
+<details>
+<summary><strong>Usage guide</strong></summary>
+
+> Scenario 1: Turn a product idea into a PRD and a prototype
+
+Install `prototype` from your project terminal. Add `-g` to use it across projects.
+
+```bash
+npx skills@latest add mattpocock/skills --skill prototype -a codex
+```
+
+```text
+Goal: My manager wants a sports venue booking platform where customers book online and venue staff manage time slots and reservations.
+
+Implementation:
+  Draft a one-page PRD with target users, first-release scope, core workflows, and open business rules.
+  Use $prototype and mock data to build the customer booking flow and the staff reservation dashboard.
+
+Verification:
+  Customers can pick a slot and submit a booking. Staff can see the reservation and update its status.
+  Share the PRD draft and clickable prototype for review. Flag assumptions about business rules and leave Git operations to me.
+```
+
+> Scenario 2: Compare two booking flows
+
+Install `poteto-mode` from your project terminal. Add `-g` to use it across projects.
+
+```bash
+npx skills@latest add https://github.com/poteto/plugins/tree/main/pstack/skills/poteto-mode \
+  --skill poteto-mode -a codex
+```
+
+```text
+Goal: Use the requirements to compare choosing a venue first with choosing a time first.
+Source: [Paste a Vibe Coding conversation, a link to an online document (DingTalk, Feishu, Google Docs, etc.), or a Markdown file path.]
+
+Implementation:
+  Use $poteto-mode with playbooks/prototype.md to build two switchable flows with the same mock data in a separate folder. Ask me for a copy if you cannot access the source.
+  Use HTML, local precompiled Tailwind CSS, vanilla JavaScript, and inline SVG. Download the CSS and link it with a relative path. Use no frameworks, npm, build tools, or CDNs.
+
+Verification:
+  Open index.html directly in a browser. Try a successful booking and an unavailable time slot in both flows. Check the console for errors.
+  Share the entry path, steps to try it, and recommended flow. Stop at prototype review and leave Git operations to me.
+```
+
+</details>
+
 **Planning, implementation, and debugging**
 
 | Skill | When to use | Notes |
 | --- | --- | --- |
 | [`brainstorming`][brainstorming] (external) | Clarify requirements, rules, and acceptance criteria. | [Included with Superpowers][superpowers-install] |
-| [`prototype`][prototype] (external) | Use a temporary prototype to evaluate a UI, business rule, or state model before implementing it. | [Install individually][mattpocock-skills] |
+| [`architect`][architect] (external) | Design complex features that span modules. Trace existing business rules and how callers will use the feature before defining types, interfaces, and module responsibilities. | [Included with pstack][pstack-install] |
 | [`writing-plans`][writing-plans] (external) | Break an agreed design into tasks with file paths, verification commands, and expected results. | [Included with Superpowers][superpowers-install] |
 | [`executing-plans`][executing-plans] (external) | Carry out a plan and check the result in the current session. | [Included with Superpowers][superpowers-install] |
 | [`subagent-driven-development`][subagent-driven-development] (external) | Delegate and review individual tasks when subagents are supported and authorized. | [Included with Superpowers][superpowers-install] |
@@ -142,6 +196,7 @@ Verification:
 
 [agent-browser]: https://skills.sh/vercel-labs/agent-browser/agent-browser
 [agent-browser-install]: https://github.com/vercel-labs/agent-browser#installation
+[architect]: https://github.com/poteto/plugins/blob/main/pstack/skills/architect/SKILL.md
 [beautify-github-readme]: https://github.com/oil-oil/beautify-github-readme
 [brainstorming]: https://github.com/obra/superpowers/tree/main/skills/brainstorming
 [executing-plans]: https://github.com/obra/superpowers/tree/main/skills/executing-plans
@@ -154,6 +209,9 @@ Verification:
 [mattpocock-skills]: https://github.com/mattpocock/skills
 [oil-ui]: https://github.com/oil-oil/oil-ui
 [prototype]: https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md
+[pstack-install]: https://github.com/poteto/plugins/blob/main/pstack/README.md#install
+[pstack-poteto-mode]: https://github.com/poteto/plugins/tree/main/pstack/skills/poteto-mode
+[pstack-prototype]: https://github.com/poteto/plugins/blob/main/pstack/skills/poteto-mode/playbooks/prototype.md
 [spec-kit]: https://github.com/github/spec-kit
 [subagent-driven-development]: https://github.com/obra/superpowers/tree/main/skills/subagent-driven-development
 [superpowers-install]: https://github.com/obra/superpowers#installation

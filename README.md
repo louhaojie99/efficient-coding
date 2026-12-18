@@ -25,12 +25,62 @@
 
 安装本仓库的 Skill 使用 `npx skills add louhaojie99/efficient-coding --skill <name>`，加 `-g` 全局安装。
 
+**原型设计**
+
+| Skill | 什么时候用 | Codex 调用 |
+| --- | --- | --- |
+| [`prototype`][prototype]（外部） | 老板想做一个新产品，比如运动场馆预约平台。先把想法整理成一页 PRD，再做出用户端和场馆后台的核心流程供评审。 | `$prototype` |
+| [`poteto-mode`][pstack-poteto-mode]（外部） | 已有需求资料，交互还有两个方向。比如先选场馆还是先选时间，用 [Prototype 流程][pstack-prototype] 做两版，试完再决定。 | `$poteto-mode` |
+
+<details>
+<summary><strong>使用指北</strong></summary>
+
+> 场景一：把老板的产品想法做成 PRD 和原型
+
+先在项目终端安装 `prototype`。跨项目使用时加 `-g`。
+
+```bash
+npx skills@latest add mattpocock/skills --skill prototype -a codex
+```
+
+```text
+目标　老板想做一个运动场馆预约平台，用户在线订场，场馆方在后台管理时段和预约。
+
+实施　先把产品想法整理成一页 PRD 草稿，写清目标用户、首版范围、核心流程和待确认的业务规则。
+　　　用 $prototype 和模拟数据做出用户端的订场流程与场馆后台的预约管理。
+
+验收　用户能选时段并提交预约，场馆方能看到预约并更新状态。
+　　　交付 PRD 草稿和可点击原型供评审，标出暂用的业务规则。Git 操作由我处理。
+```
+
+> 场景二：对比两套预约流程
+
+先在项目终端安装 `poteto-mode`。跨项目使用时加 `-g`。
+
+```bash
+npx skills@latest add https://github.com/poteto/plugins/tree/main/pstack/skills/poteto-mode \
+  --skill poteto-mode -a codex
+```
+
+```text
+目标　根据需求资料，对比「先选场馆」和「先选时间」两套预约流程。
+资料　[粘贴 Vibe Coding 对话、在线文档链接（钉钉、飞书、Google Docs 等）或 Markdown 文件路径]
+
+实施　用 $poteto-mode 的 playbooks/prototype.md 在独立目录做两套可切换的预约流程，共用一组模拟数据。读不到资料就请我提供副本。
+　　　用 HTML、本地预编译的 Tailwind CSS、原生 JavaScript 和内联 SVG。将 CSS 下载到本地并用相对路径引入。禁用框架、npm、构建工具和 CDN。
+
+验收　双击 index.html 即可打开。分别走通预约成功和时段不可用的流程，确认控制台无报错。
+　　　给出原型入口、操作步骤和推荐方案。做到原型评审为止，Git 操作由我处理。
+```
+
+</details>
+
 **规划、实现与排障**
 
 | Skill | 什么时候用 | 备注 |
 | --- | --- | --- |
 | [`brainstorming`][brainstorming]（外部） | 梳理尚未明确的需求、规则和验收标准。 | [随 Superpowers 安装][superpowers-install] |
-| [`prototype`][prototype]（外部） | 用临时原型验证界面、业务规则或状态模型，再决定是否实现。 | [选装说明][mattpocock-skills] |
+| [`architect`][architect]（外部） | 设计跨模块的复杂功能时，先梳理现有业务规则和调用方用法，再确定类型、接口和模块职责。 | [随 pstack 安装][pstack-install] |
 | [`writing-plans`][writing-plans]（外部） | 把方案拆成任务，写明改哪些文件、怎么验证和什么结果算通过。 | [随 Superpowers 安装][superpowers-install] |
 | [`executing-plans`][executing-plans]（外部） | 在当前会话按计划执行并检查结果。 | [随 Superpowers 安装][superpowers-install] |
 | [`subagent-driven-development`][subagent-driven-development]（外部） | 支持且允许子 Agent 时，按任务委派并逐项评审。 | [随 Superpowers 安装][superpowers-install] |
@@ -132,6 +182,7 @@
 
 [agent-browser]: https://skills.sh/vercel-labs/agent-browser/agent-browser
 [agent-browser-install]: https://github.com/vercel-labs/agent-browser#installation
+[architect]: https://github.com/poteto/plugins/blob/main/pstack/skills/architect/SKILL.md
 [beautify-github-readme]: https://github.com/oil-oil/beautify-github-readme/blob/main/README.zh-CN.md
 [brainstorming]: https://github.com/obra/superpowers/tree/main/skills/brainstorming
 [executing-plans]: https://github.com/obra/superpowers/tree/main/skills/executing-plans
@@ -145,6 +196,9 @@
 [oil-ui]: https://github.com/oil-oil/oil-ui
 [oil-ui-install]: https://github.com/oil-oil/oil-ui/blob/main/README.zh-CN.md
 [prototype]: https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md
+[pstack-install]: https://github.com/poteto/plugins/blob/main/pstack/README.md#install
+[pstack-poteto-mode]: https://github.com/poteto/plugins/tree/main/pstack/skills/poteto-mode
+[pstack-prototype]: https://github.com/poteto/plugins/blob/main/pstack/skills/poteto-mode/playbooks/prototype.md
 [spec-kit]: https://github.com/github/spec-kit
 [subagent-driven-development]: https://github.com/obra/superpowers/tree/main/skills/subagent-driven-development
 [superpowers-install]: https://github.com/obra/superpowers#installation
