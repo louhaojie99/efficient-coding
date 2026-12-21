@@ -246,6 +246,7 @@ npx skills@latest add https://github.com/poteto/plugins/tree/main/pstack/skills/
 | [Excalidraw](https://excalidraw.com/) | 架构图与流程图 |
 | [Kap](https://getkap.co/) | macOS 录屏 |
 | [ScreenToGif](https://www.screentogif.com/) | Windows 录屏与 GIF |
+| [ReMynd MCP](https://github.com/move37-com/remynd-mcp) | 为你的 Mac 和 AI Agent 打造的本地照相记忆桌面应用。 |
 
 **壁纸**
 
