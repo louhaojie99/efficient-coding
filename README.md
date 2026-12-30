@@ -270,7 +270,7 @@ npx skills@latest add https://github.com/poteto/plugins/tree/main/pstack/skills/
 
 **VPNs**
 
-| VPN | 备注 |
+| 地址 | 备注 |
 | --- | --- |
 | [魔戒](https://47.242.128.61:8000/register?aff=wZg7Jstv) | 推荐 |
 | [豆豆豆奶](https://dounai.pro/auth/register?code=Mmpc7iMFDuzOxNPcrr7zJHWqUOlsoAXp) | 推荐 |

@@ -283,7 +283,7 @@ Verification:
 
 **VPNs**
 
-| VPN | Note |
+| Site | Note |
 | --- | --- |
 | [魔戒](https://47.242.128.61:8000/register?aff=wZg7Jstv) | Recommended |
 | [豆豆豆奶](https://dounai.pro/auth/register?code=Mmpc7iMFDuzOxNPcrr7zJHWqUOlsoAXp) | Recommended |
